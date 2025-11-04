@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Real-Time Weather Dashboard</title>
+
+    <!-- ✅ SEO and Metadata -->
+    <meta name="description" content="WeatherNow provides real-time weather updates for any city worldwide. Built with Flask and OpenWeather API.">
+    <meta name="keywords" content="weather, Flask app, real-time weather, temperature, humidity, OpenWeather API">
+    <meta name="author" content="Dhruv Kanwar">
+
+    <!-- ✅ Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+
+    <!-- ✅ Fonts and CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌤️ WeatherNow</h1>
+            <p class="subtitle">Get real-time weather data for any city worldwide</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash-message flash-{{ category }}">
+                                <span class="flash-icon">
+                                    {% if category == 'error' %}⚠️{% else %}✅{% endif %}
+                                </span>
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Weather Search Form -->
+            <div class="search-container">
+                <form action="{{ url_for('weather') }}" method="POST" class="weather-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            name="city" 
+                            placeholder="Enter city name (e.g., London, New York, Tokyo)" 
+                            class="city-input"
+                            required
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="search-btn">
+                            <span class="btn-text">Get Weather</span>
+                            <span class="btn-icon">🔍</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Example Cities -->
+            <div class="examples">
+                <p class="examples-title">Try these cities:</p>
+                <div class="example-cities">
+                    <button class="example-city" onclick="searchCity('London')">London</button>
+                    <button class="example-city" onclick="searchCity('New York')">New York</button>
+                    <button class="example-city" onclick="searchCity('Tokyo')">Tokyo</button>
+                    <button class="example-city" onclick="searchCity('Paris')">Paris</button>
+                    <button class="example-city" onclick="searchCity('Delhi')">Delhi</button>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features">
+                <h2>What you'll get:</h2>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🌡️</span>
+                        <span class="feature-text">Current Temperature</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">☁️</span>
+                        <span class="feature-text">Weather Description</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💧</span>
+                        <span class="feature-text">Humidity Level</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💨</span>
+                        <span class="feature-text">Wind Speed</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap API</a></p>
+            <p class="credit">
+                <small>
+                    Icon credit: <a href="https://www.flaticon.com/free-icons/night" target="_blank" title="night icons">Night icons created by Freepik - Flaticon</a>
+                </small>
+            </p>
+        </footer>
+    </div>
+
+    <!-- ✅ JavaScript -->
+    <script>
+        // Function to search for a city when example city is clicked
+        function searchCity(cityName) {
+            const form = document.querySelector('.weather-form');
+            const input = document.querySelector('.city-input');
+            input.value = cityName;
+            form.submit();
+        }
+
+        // Auto-focus on the input field when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const input = document.querySelector('.city-input');
+            input.focus();
+        });
+
+        // Clear flash messages after 5 seconds
+        setTimeout(function() {
+            const flashMessages = document.querySelector('.flash-messages');
+            if (flashMessages) {
+                flashMessages.style.opacity = '0';
+                setTimeout(function() {
+                    flashMessages.remove();
+                }, 300);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

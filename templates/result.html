@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ weather.city }}, {{ weather.country }} - WeatherNow</title>
+
+    <!-- ✅ SEO & Meta Tags -->
+    <meta name="description" content="View real-time weather data for {{ weather.city }}, {{ weather.country }} using WeatherNow — a Flask-powered weather dashboard.">
+    <meta name="keywords" content="weather, real-time weather, Flask, OpenWeatherMap, WeatherNow, {{ weather.city }}">
+    <meta name="author" content="Dhruv Kanwar">
+
+    <!-- ✅ Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+
+    <!-- ✅ Fonts & CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🌤️ WeatherNow</h1>
+            <p class="subtitle">Real-time weather updates made simple</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Back Button -->
+            <div class="back-container">
+                <a href="{{ url_for('index') }}" class="back-btn" aria-label="Go back to search page">
+                    <span class="back-icon">←</span>
+                    Search Another City
+                </a>
+            </div>
+
+            <!-- Weather Results -->
+            <section class="weather-results" aria-live="polite">
+                <!-- Location Header -->
+                <div class="location-header">
+                    <h2 class="location-name">{{ weather.city }}, {{ weather.country }}</h2>
+                    <div class="weather-icon">
+                        <img 
+                            src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" 
+                            alt="{{ weather.description }}" 
+                            class="weather-img"
+                            loading="lazy"
+                        >
+                    </div>
+                </div>
+
+                <!-- Main Weather Info -->
+                <div class="main-weather">
+                    <div class="temperature">
+                        <span class="temp-value">{{ weather.temperature }}</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="weather-description">{{ weather.description | title }}</div>
+                    <div class="feels-like">Feels like {{ weather.feels_like }}°C</div>
+                </div>
+
+                <!-- Weather Details Grid -->
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-content">
+                            <div class="detail-label">Humidity</div>
+                            <div class="detail-value">{{ weather.humidity }}%</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-content">
+                            <div class="detail-label">Wind Speed</div>
+                            <div class="detail-value">{{ weather.wind_speed }} m/s</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">🔽</div>
+                        <div class="detail-content">
+                            <div class="detail-label">Pressure</div>
+                            <div class="detail-value">{{ weather.pressure }} hPa</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">🌡️</div>
+                        <div class="detail-content">
+                            <div class="detail-label">Feels Like</div>
+                            <div class="detail-value">{{ weather.feels_like }}°C</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Summary -->
+                <section class="weather-summary">
+                    <h3>Current Conditions</h3>
+                    <p>
+                        It’s currently <strong>{{ weather.description | lower }}</strong> in {{ weather.city }}, 
+                        with a temperature of <strong>{{ weather.temperature }}°C</strong>. 
+                        The humidity stands at {{ weather.humidity }}%, and the wind speed is {{ weather.wind_speed }} m/s.
+                    </p>
+                </section>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <span class="btn-icon">🔍</span>
+                    Search Another City
+                </a>
+                <button onclick="window.location.reload()" class="btn btn-secondary">
+                    <span class="btn-icon">🔄</span>
+                    Refresh Data
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap API</a></p>
+            <p class="last-updated">Last updated: <span id="current-time"></span></p>
+            <p class="credit">
+                <small>
+                    Icon credit: <a href="https://www.flaticon.com/free-icons/night" target="_blank" title="night icons">Night icons created by Freepik - Flaticon</a>
+                </small>
+            </p>
+        </footer>
+    </div>
+
+    <!-- ✅ JavaScript -->
+    <script>
+        // Display current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString();
+            const timeElement = document.getElementById('current-time');
+            if (timeElement) {
+                timeElement.textContent = timeString;
+            }
+        }
+
+        // Update time on page load and every minute
+        updateTime();
+        setInterval(updateTime, 60000);
+
+        // Add smooth animations to weather cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.detail-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('animate-in');
+            });
+        });
+    </script>
+</body>
+</html>

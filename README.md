@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # WeatherNow - Real-Time Weather Dashboard 🌤️
 
 A beautiful, beginner-friendly Flask web application that provides real-time weather data for any city worldwide. Built with Flask, OpenWeatherMap API, and modern CSS.
@@ -207,3 +208,7 @@ This project is open source and available under the MIT License.
 ---
 
 **Happy Coding!** 🚀 If you have any questions or need help, feel free to ask!
+=======
+# WeatherNow
+Real-time weather dashboard built with Flask - Get current weather conditions for any city with a modern, responsive UI.
+>>>>>>> 44348aabf8b995b7c99180a5cb3116583216bd43
